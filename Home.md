@@ -3,79 +3,162 @@
 - [Software Function Introduction](#Software-Function-Introduction)
 - [Capabilities and Results (Software effects
   display)](#Capabilities-and-Results-Software-effects-display)
-- [Dependencies and Hardware/Software environment](#Dependencies-and-HardwareSoftware-environment)
+- [Dependencies and Hardware/Software
+  environment](#Dependencies-and-HardwareSoftware-environment)
 - [Installation and Compilation](#Installation-and-Compilation)
 - [File directory structure and usage](#File-directory-structure-and-usage)
 - [Software and hardware system block diagram, data flow
   diagram](#Software-and-hardware-system-block-diagram-data-flow-diagram)
 - [Principle introduction and theoretical support
   analysis](#Principle-introduction-and-theoretical-support-analysis)
-- [Software architecture or hierarchy diagram](#Software-architecture-or-hierarchy-diagram)
+- [Software architecture or hierarchy
+  diagram](#Software-architecture-or-hierarchy-diagram)
 - [Future development](#Future-development)
 
 ## Software Function Introduction
 
-Welcome the the aruw-mcb wiki! This repository stores ARUW's "Main Control Board" (MCB) code for the
-RoboMaster competition.
+Welcome to the taproot wiki! This repository stores ARUW's hardware abstraction
+layer for the RoboMaster Type A and C boards (referred to as "MCB"s throughout
+the wiki and software).
 
-The MCB is a [RoboMaster Development Board Type
-A](https://store.dji.com/product/rm-development-board-type-a) which directly operates all major
-systems on our robots. Among these are drive, turret, launcher wheels, and human input.
+Taproot is a friendly control library and framework for
+[RoboMaster](https://www.robomaster.com/en-US) robots.
 
-This repository includes all MCB code, including generated Hardware Abstraction Layers (HALs),
-periphery scripts, build and deploy tools, test code, and source code developed for the 2020
-RoboMaster robotics competition and as of recently in anticipation for the 2021 RoboMaster robotics
-competition. This system is responsible for robot control for all robot types; however, due to the
-pandemic, it was decided that we only focus control code for the soldier robot. Much of the controls
-infrastructure written for the soldier will be modified and expanded in the upcoming season to
-provide robot code that fully supports an array of robots.
+Taproot provides a comprehensive, convenient and well-tested set of APIs
+designed specifically for the RoboMaster robotics competition. Key functionality
+and features include:
+- Drivers for common RoboMaster/DJI hardware:
+   - RoboMaster motors connected via CAN: C620, GM3508, GM3510 and others
+   - DR16 Receiver
+   - RoboMaster referee system via UART
+- An organizational framework and round-robin scheduler taking inspiration from
+  FIRST's
+  [wpilib](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
+- Common building blocks such as:
+   - Setpoint-based subsystems with jam detection logic and calibration
+   - Closed-loop power limiting
+   - Filtering, smoothing and ramping primitives
+   - Computational helpers for wrapping measurements such as angles
+   - Primitives for odometry computations, including multi-dimensional kalman
+     filters and odometry interfaces.
+   - Primitives for ballistics computations that can be used for computer vision
+     auto-aiming
+   - Turret and chassis interfaces to provide guidance 
+- Utilities for interacting with flash memory on the RoboMaster boards through a
+  LittleFS file system to provide persistent memory. 
+- Built-in error aggregation and reporting via optional UART terminal or OLED
+  display
+- Monitoring of key subsystems and status information via optional UART terminal
+  or OLED display
+- First-class support for unit and integration testing (no hardware required)
+- Primitives to make robot-to-robot communication and drawing UI elements
+  through the referee system fast and easy.
 
-This repository replaces Keil MDK and CubeMX, which our team has used previously, with a custom
-VSCode setup and a bare bones open source C++ embedded HAL generator called `modm`. As a result, all
-of our code has been designed from the ground up in C++ since the end of last season. 
+Taproot is a C++ library targeting modern C++ (C++20).
+
+We use:
+- `modm`, a C++-native HAL
+- the gcc compiler
+- openocd to deploy and debug
+- VSCode, an editor
+
+Using taproot as thier fundamental building block, the University of Washington
+has created a complex and high level robot development environment.
+Robot-specific control software is stored in
+[aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb). With this
+software, ARUW was able to achieve first place in the RoboMaster University
+League 1v1 and 3v3 tournaments, during which time we never lost a match. Taproot
+allowed us to quickly develop high level control algorithms and focus on
+integrating computer vision-based auto aiming into our system instead of mucking
+around with low level embedded systems issues. This meant our CV solution
+heavily utilized the RoboMaster Type A board for odometry and ballistics
+computations, which could run far more frequently than if they were performed on
+the vision coprocessor.
+
+Furthermore, the following North American teams are utilizing taproot:
+- [Texas A&M University](https://github.com/TAMU-Robomasters/aimbots-dev)
+- [Rose Hulman Institute of
+  Technology](https://github.com/rhit-bensonjr/RHIT-RoboMaters)
+- [New York
+  University](https://github.com/NYU-Robomaster-Ultraviolet/robomasters_2022)
+- [University of Texas](https://github.com/ut-ras/robomaster)
+- [POLYSTAR](https://github.com/PolySTAR-mtl/PolySTAR-Taproot)
+
+In addition to taproot, a variety of ancillary tools exist to support the
+development of taproot-based software.
+- The [generated API documentation for
+  Taproot](https://aruw.gitlab.io/controls/taproot/)
+- [aruw-edu](https://github.com/uw-advanced-robotics/aruw-edu), a hands-on
+  tutorial for building robot code with Taproot
+- [taproot-examples](https://gitlab.com/aruw/controls/taproot-examples), small
+  self-contained code examples
+- The [template
+  project](https://github.com/uw-advanced-robotics/taproot-template-project) to
+  kick-start your own development
+- The [modm website](https://modm.io/) and associated documentation
+
+This repository is designed to replace the typical Keil MDK and CubeMX setup,
+which our team has used previously, with a custom VSCode setup and a bare bones
+open source C++ embedded HAL generator called `modm`. As a result, all of our
+code has been designed from the ground up in C++ since the end of last season. 
 
 ## Capabilities and Results (Software Effects Display)
 
-Our embedded framework is set up with the following core design principles in mind:
+Our embedded framework is set up with the following core design principles in
+mind:
 
-This codebase has been set up with continuous integration (CI) and longevity in mind. We follow
-strict practices to ensure code is easy to read, modify, and interact with the codebase. While
-embedded code quality is not particularly interesting to display, a lot of time is spent adding or
-updating scripts used in our CI checks on GitLab. Below you can see what the output of a typical CI
-script that we use for automated verification when merging code into develop or master. As can be
-seen in the image, initial verification and an initial robot build is done in the first stage of 
-the pipeline, and in the second, all other robot types are built. The first stage also checks
-to ensure that it matches the expected auto-formatting rules (enforced by clang-format).
+This codebase has been set up with continuous integration (CI) and longevity in
+mind. We follow strict practices to ensure code is easy to read, modify, and
+interact with the codebase. While embedded code quality is not particularly
+interesting to display, a lot of time is spent adding or updating scripts used
+in our CI checks on GitLab. Below you can see what the output of a typical CI
+script that we use for automated verification when merging code into develop or
+master. As can be seen in the image, initial verification and an initial robot
+build is done in the first stage of the pipeline, and in the second, all other
+robot types are built. The first stage also checks to ensure that it matches the
+expected auto-formatting rules (enforced by clang-format).
 
-<img src="uploads/ci_check.PNG" width=500px>
+<img src="uploads/ci_check.png" width=500px>
 
-Additionally, the architecture has been designed with unit tests in mind. A key feature that makes
-this possible is the same code that is run on the embedded system can run in an Ubuntu Linux
-environment. This is especially important as the amount of on-robot testing time the last year has
-been limited. Now that this framework is in place, we can easily unit test a piece of software
-off-robot. This will lead to more robust robot code and will allow us to be more efficient when we
-are testing on the robot.
+Furthermore, we proide CI checks in the [taproot template
+project](https://github.com/uw-advanced-robotics/taproot-template-project) for
+new users so they can also maintain a high code quailty.
 
-The low level architecture has also been designed such that control systems engineers may work with
-high level APIs, allowing more focus to be spent on improving control system code as opposed to
-working with low level HALs. Below you can see some of the controls code developed in this
-repository including integration with the vision system, agitator control with jam detection, and
-chassis "wiggle" drive.
+<img src="uploads/ci_checks_template_project.png" width=500px>
 
-<img src="uploads/cv_tracking_plates.gif" height=300px>
-<img src="uploads/agitator_rotating.gif" height=300px>
-<img src="uploads/wiggle.gif" height=300px>
+Additionally, the architecture has been designed with unit tests in mind. A key
+feature that makes this possible is the same code that is run on the embedded
+system can run in a Windows, Linux, or MacOS environment. This is espically
+important when much of the work we do now is done remotely. Now that this
+framework is in place, we can easily unit test a piece of software off-robot.
+This will lead to more robust robot code and will allow us to be more efficient
+when we are testing on the robot. **Currently, taproot has 86.9% unit test code
+coverage.**
+
+The low level architecture has also been designed such that control systems
+engineers may work with high level APIs, allowing more focus to be spent on
+improving control system code as opposed to working with low level HALs. Below
+you can see some of the various high level systems that may be efficiently
+designed at a high level thanks to taproot. These systems are all open source
+and available in [aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb).
+
+TODO
 
 ## Dependencies and Hardware/Software Environment
 
-The following is a list of the hardware and software we use on our production standard (referred to
-as the "soldier" robot in this wiki and in the repository) robot. Miscellaneous hardware for other
-robots is not listed, but includes linear distance sensors and IMUs.
+The following is a list of the hardware and software we use on our production
+standard (referred to as the "soldier" robot in this wiki and in the repository)
+robot. Miscellaneous hardware for other robots is not listed, but includes
+linear distance sensors and IMUs.
 
 ### Hardware
 
-- Robomaster Type A Board (MCB)
-- ST-Link V2 debugger or J-Link V10 debugger
+- Either Robomaster Type A Board or RoboMaster Type C Board.
+  - taproot fully supports both boards using a code generation tool called
+    [lbuild](https://github.com/modm-io/lbuild).
+  - Using a simple configuration file the user may generate code with various
+    supported peripherals.
+- ST-Link V2 debugger or J-Link debugger
 - RoboMaster specific hardware:
     - DR16 remote/receiver
     - GM6020 gimbal motors
@@ -85,52 +168,52 @@ robots is not listed, but includes linear distance sensors and IMUs.
     - C620 motor controllers
     - C610 motor controllers
     - 820R motor controllers
-    - Referee system (currently interfaces with 2019 version)
+    - Referee system hardware, server, and client
 - Jetson Xavier and periphery vision tools
 
 ### Software
 
-- Ubuntu 20.04 LTS docker container (see
-  [aruw-mcb-dev-container](https://gitlab.com/aruw/controls/aruw-mcb-dev-container)), which includes
-  the following:
-    - [`googletest`/`googlemock`](https://github.com/google/googletest)
-    - [clang-format-10](https://releases.llvm.org/10.0.0/tools/clang/docs/ClangFormat.html), an
-      auto-formatter
-    - [scons](https://scons.org/), a build tool
-    - python 3
-    - lbuild, a generation tool
-    - [arm-none-eabi-gcc/g++](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads)
-    - GNU/Linux gcc/g++
-- [Openocd](http://openocd.org/), an on-chip debugger
+- Pipenv environment that allows for development on any Windows, MacOS, or
+  Ubuntu environment, which includes the following:
+  - lbuild, a generation tool
+  - [scons](https://scons.org/), a build tool
+- [`googletest`/`googlemock`](https://github.com/google/googletest)
+- [clang-format-10](https://releases.llvm.org/10.0.0/tools/clang/docs/ClangFormat.html),
+  an auto-formatter
+- python 3
+- [arm-none-eabi-gcc/g++](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads)
+- GNU/Linux gcc/g++
 - Visual Studio Code
+- [Openocd](http://openocd.org/), an on-chip debugger
 - [`modm`](modm.io), a C++-native HAL generator
 
 ## Installation and Compilation
 
-See the README's [new user guide](https://github.com/uw-advanced-robotics/aruw-mcb#new-user-guide)
-for installation instructions. Refer to the README's [building and running via the
-terminal](https://github.com/uw-advanced-robotics/aruw-mcb#building-and-running-via-the-terminal)
-section for compilation instructions.
-
-The README's installation guide provides instructions on how to install our development Docker
-container. If you would like to avoid using Docker, refer to the following pages for complete but
-depreciated manual installation guides:
-- [[Windows Setup]]
-- [[Windows WSL Setup]]
-- [[Debian Linux Setup]]
+See the template project's
+[README](https://github.com/uw-advanced-robotics/taproot-template-project) for
+how to get started with using taproot. To summarize, you will need to install
+the various environment dependencies listed above. Then, you create a new
+template project and run the renaming script to customize the template project
+for your team. After renaming the project, you will be able to use taproot. The
+template project comes with taproot pre-generated for teams using the RoboMaster
+Type A board. The team may modify the project for the type C board by
+[re-generating
+taproot](https://github.com/uw-advanced-robotics/taproot-template-project#optional-using-the-robomaster-development-board-type-c).
 
 ## File Directory Structure and Usage
 
-Refer to the page named [File Directory Structure](File-Directory-Structure) for information on the
+Refer to the page named [[File Directory Structure]] for information on the
 directory structure.
 
 ## Software and Hardware System Block Diagrams, Data Flow Diagrams
 
-Refer to the following pages that include hardware and software system block diagrams and control
-flow diagrams.
+TODO
 
-_**Note:** If the control flow diagrams are not clear, refer to the [[Control Flow Diagram
-Reference]]._
+Refer to the following pages that include hardware and software system block
+diagrams and control flow diagrams.
+
+_**Note:** If the control flow diagrams are not clear, refer to the [[Control
+Flow Diagram Reference]]._
 
 - [[Software Architecture Layout]]
 - [[Soldier Hardware Block Diagram]]
@@ -139,8 +222,10 @@ Reference]]._
 
 ## Principle Introduction and Theoretical Support Analysis
 
-The main concepts on display in the following sections are the power and configurability of the
-developed framework.
+TODO
+
+The main concepts on display in the following sections are the power and
+configurability of the developed framework.
 
 See the following pages:
 
@@ -151,6 +236,8 @@ See the following pages:
 
 ## Software Architecture or Hierarchy Diagram
 
+TODO
+
 Refer to the following pages:
 
 - [[Software Architecture Layout]]
@@ -159,28 +246,23 @@ Refer to the following pages:
 
 ## Future Development
 
-For up-and-coming software development projects on each of our robots see our GitLab [milestones
-page](https://gitlab.com/aruw/controls/aruw-mcb/-/milestones). Here you will find defined goals for
-upcoming quarters.
+For up-and-coming software development projects for taproot see our GitLab
+[issues](https://gitlab.com/aruw/controls/taproot/-/issues). Here you will find
+defined goals for upcoming quarters. Furthermore, refer to our issues in
+[aruw-mcb](https://gitlab.com/aruw/controls/aruw-mcb/-/issues) for more control
+and robot-specific goals that our team has.
 
 Our general goals are as follows:
 
-- With a base architecture in place, we are ready to expand our unit test suite and integrate our
-  code with a full simulator that is currently being developed. Due to the impact of the coronavirus
-  outbreak, it is still unlikely that we will be able to resume fully in-person with the robots
-  until 2021, so unit tests and simulation will have to be our main method of validation that we
-  will use while developing new systems.
-- Improving integration with computer vision algorithms. This includes testing and integration of a
-  more complex turret gimbal controller that utilizes path planning.
-- Integrating a capacitor bank design into our soldier and optimizing chassis power consumption.
-  Since the 2018/2019 season, a lot of development has already gone into reworking how we handled
-  chassis power optimization, and we plan on improving our chassis power limiting algorithm and
-  replacing our simple speed controller with a state space controller that optimizes current draw.
-- Using the command/subsystem framework to build up a suite of subsystems, commands, and comprised
-  commands to be used by the engineer robot. The command/subsystem framework will allow us to
-  modularize and then heavily optimize automated collection.
-- Expanding the in-progress error logging and debugging work. This utilizes the RoboMaster OLED
-  board and serial debugging interface to provide members with a more efficient method of tracking
-  down hardware faults during the competition. See [this wiki
-  page](https://gitlab.com/aruw/controls/aruw-mcb/-/wikis/Architecture-Design-Brainstorming/OLED-Serial-Architecture)
-  for design brainstorming.
+- Reference frame library to make performing transformations easier. This is
+  espically important for teams trying to implement CV and for any complex
+  robotic arm engineer solutions.
+- Explicit support for snail ESCs. Our team does not use these; however, many
+  new teams use these for their flywheels and it would be good to support them.
+- Improve [aruw-edu](https://github.com/uw-advanced-robotics/aruw-edu). This is
+  out of date with taproot and needs to be revamped to support better new member
+  onboarding to taproot.
+- Minor code generation quality of life improvements and documentation. We use
+  lbuild code generation, which can be daunting to people new to to technology.
+- Computations and power limiting for swerve robots.
+- Primitives for integrating with and fully utilizing a capacitor bank.

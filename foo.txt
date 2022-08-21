@@ -1,0 +1,469 @@
+.
+├── build-tools
+│   ├── module.lb
+│   └── SConscript
+├── CHANGELOG.md
+├── COPYING
+├── docs
+│   ├── conf.py
+│   ├── conf.py.in
+│   ├── Doxyfile
+│   ├── Doxyfile.in
+│   ├── index.rst
+│   ├── make.bat
+│   ├── Makefile
+│   ├── module.lb
+│   └── module.rst
+├── ext
+│   ├── littlefs-project
+│   │   ├── littlefs
+│   │   └── module.lb
+│   ├── module.lb
+│   ├── README.md
+│   └── SConscript
+├── lbuild-scripts
+│   ├── add_immutable_warning.py
+│   ├── board_info_parser.py
+│   ├── hosted_platforms.py
+│   └── lbuild_utils.py
+├── modm
+├── modm-project-files
+│   ├── module.lb
+│   ├── project.xml.in
+│   └── sim-modm
+│       └── project.xml.in
+├── README.generation.md
+├── README.md
+├── repo.lb
+├── src
+│   ├── drivers.hpp.in
+│   ├── drivers.py
+│   ├── module.lb
+│   └── tap
+│       ├── algorithms
+│       │   ├── ballistics.cpp
+│       │   ├── ballistics.hpp
+│       │   ├── cmsis_mat.hpp
+│       │   ├── contiguous_float.cpp
+│       │   ├── contiguous_float.hpp
+│       │   ├── crc.cpp
+│       │   ├── crc.hpp
+│       │   ├── extended_kalman.cpp
+│       │   ├── extended_kalman.hpp
+│       │   ├── fuzzy_pd.cpp
+│       │   ├── fuzzy_pd.hpp
+│       │   ├── fuzzy_pd_rule_table.cpp
+│       │   ├── fuzzy_pd_rule_table.hpp
+│       │   ├── fuzzy_rule_table.hpp
+│       │   ├── kalman_filter.hpp
+│       │   ├── linear_interpolation_predictor_contiguous.cpp
+│       │   ├── linear_interpolation_predictor_contiguous.hpp
+│       │   ├── linear_interpolation_predictor.cpp
+│       │   ├── linear_interpolation_predictor.hpp
+│       │   ├── MahonyAHRS.cpp
+│       │   ├── MahonyAHRS.h
+│       │   ├── math_user_utils.cpp
+│       │   ├── math_user_utils.hpp
+│       │   ├── odometry
+│       │   │   ├── chassis_displacement_observer_interface.hpp
+│       │   │   ├── chassis_world_yaw_observer_interface.hpp
+│       │   │   ├── odometry_2d_interface.hpp
+│       │   │   ├── odometry_2d_tracker.cpp
+│       │   │   └── odometry_2d_tracker.hpp
+│       │   ├── ramp.cpp
+│       │   ├── ramp.hpp
+│       │   ├── smooth_pid.cpp
+│       │   ├── smooth_pid.hpp
+│       │   ├── strtok.cpp
+│       │   └── strtok.hpp
+│       ├── architecture
+│       │   ├── clock.cpp
+│       │   ├── clock.hpp
+│       │   ├── conditional_timer.hpp
+│       │   ├── endianness_wrappers.hpp
+│       │   ├── periodic_timer.hpp
+│       │   ├── profiler.cpp
+│       │   ├── profiler.hpp
+│       │   └── timeout.hpp
+│       ├── board
+│       │   ├── board.cpp
+│       │   ├── module.lb
+│       │   ├── rm-dev-board-a
+│       │   │   └── board.hpp.in
+│       │   └── rm-dev-board-c
+│       │       └── board.hpp.in
+│       ├── communication
+│       │   ├── can
+│       │   │   ├── can_bus.hpp
+│       │   │   ├── can.cpp.in
+│       │   │   ├── can.hpp
+│       │   │   ├── can_rx_handler.cpp
+│       │   │   ├── can_rx_handler.hpp
+│       │   │   ├── can_rx_listener.cpp
+│       │   │   ├── can_rx_listener.hpp
+│       │   │   └── module.lb
+│       │   ├── gpio
+│       │   │   ├── analog.cpp.in
+│       │   │   ├── analog.hpp.in
+│       │   │   ├── digital.cpp.in
+│       │   │   ├── digital.hpp.in
+│       │   │   ├── leds.cpp.in
+│       │   │   ├── leds.hpp.in
+│       │   │   ├── module.lb
+│       │   │   ├── pwm.cpp.in
+│       │   │   └── pwm.hpp.in
+│       │   ├── module.lb
+│       │   ├── referee
+│       │   │   └── state_hud_indicator.hpp
+│       │   ├── sensors
+│       │   │   ├── buzzer
+│       │   │   │   ├── buzzer.cpp.in
+│       │   │   │   ├── buzzer.hpp
+│       │   │   │   └── module.lb
+│       │   │   ├── current
+│       │   │   │   ├── analog_current_sensor.cpp
+│       │   │   │   ├── analog_current_sensor.hpp
+│       │   │   │   ├── current_sensor_interface.hpp
+│       │   │   │   └── module.lb
+│       │   │   ├── distance
+│       │   │   │   ├── analog_distance_sensor.cpp
+│       │   │   │   ├── analog_distance_sensor.hpp
+│       │   │   │   ├── distance_sensor.cpp
+│       │   │   │   ├── distance_sensor.hpp
+│       │   │   │   ├── module.lb
+│       │   │   │   ├── sharp_ir_GP2Y0A41.cpp
+│       │   │   │   └── sharp_ir_GP2Y0A41.hpp
+│       │   │   ├── imu
+│       │   │   │   ├── bmi088
+│       │   │   │   │   ├── bmi088.cpp
+│       │   │   │   │   ├── bmi088_data.hpp
+│       │   │   │   │   ├── bmi088_hal.cpp
+│       │   │   │   │   ├── bmi088_hal.hpp
+│       │   │   │   │   ├── bmi088.hpp
+│       │   │   │   │   └── module.lb
+│       │   │   │   ├── imu_interface.hpp
+│       │   │   │   ├── imu_menu.cpp
+│       │   │   │   ├── imu_menu.hpp
+│       │   │   │   ├── imu_terminal_serial_handler.cpp
+│       │   │   │   ├── imu_terminal_serial_handler.hpp
+│       │   │   │   ├── module.lb
+│       │   │   │   └── mpu6500
+│       │   │   │       ├── module.lb
+│       │   │   │       ├── mpu6500_config.hpp
+│       │   │   │       ├── mpu6500.cpp
+│       │   │   │       ├── mpu6500.hpp
+│       │   │   │       └── mpu6500_reg.hpp
+│       │   │   ├── imu_heater
+│       │   │   │   ├── imu_heater_constants.hpp.in
+│       │   │   │   ├── imu_heater.cpp
+│       │   │   │   ├── imu_heater.hpp
+│       │   │   │   └── module.lb
+│       │   │   ├── limit_switch
+│       │   │   │   ├── limit_switch_interface.hpp
+│       │   │   │   └── module.lb
+│       │   │   ├── module.lb
+│       │   │   └── sensor_interface.hpp
+│       │   ├── serial
+│       │   │   ├── dji_serial.cpp.in
+│       │   │   ├── dji_serial.hpp
+│       │   │   ├── hosted_terminal_device.cpp
+│       │   │   ├── hosted_terminal_device.hpp
+│       │   │   ├── module.lb
+│       │   │   ├── ref_serial_constants.hpp.in
+│       │   │   ├── ref_serial.cpp
+│       │   │   ├── ref_serial_data.hpp
+│       │   │   ├── ref_serial.hpp
+│       │   │   ├── ref_serial_transmitter.cpp
+│       │   │   ├── ref_serial_transmitter.hpp
+│       │   │   ├── remote.cpp
+│       │   │   ├── remote.hpp
+│       │   │   ├── remote_serial_constants.hpp.in
+│       │   │   ├── terminal_serial.cpp
+│       │   │   ├── terminal_serial.hpp
+│       │   │   ├── uart.cpp.in
+│       │   │   ├── uart.hpp.in
+│       │   │   ├── uart_terminal_device_constants.hpp.in
+│       │   │   ├── uart_terminal_device.cpp
+│       │   │   └── uart_terminal_device.hpp
+│       │   └── tcp-server
+│       │       ├── json_messages.cpp
+│       │       ├── json_messages.hpp
+│       │       ├── module.lb
+│       │       ├── tcp_server.cpp
+│       │       └── tcp_server.hpp
+│       ├── control
+│       │   ├── chassis
+│       │   │   ├── chassis_subsystem_interface.hpp
+│       │   │   ├── power_limiter.cpp
+│       │   │   └── power_limiter.hpp
+│       │   ├── command.cpp
+│       │   ├── command.hpp
+│       │   ├── command_mapper.cpp
+│       │   ├── command_mapper_format_generator.cpp
+│       │   ├── command_mapper_format_generator.hpp
+│       │   ├── command_mapper.hpp
+│       │   ├── command_mapping.cpp
+│       │   ├── command_mapping.hpp
+│       │   ├── command_scheduler.cpp
+│       │   ├── command_scheduler.hpp
+│       │   ├── command_scheduler_types.hpp
+│       │   ├── comprised_command.hpp
+│       │   ├── governor
+│       │   │   ├── command_governor_interface.hpp
+│       │   │   ├── governor_limited_command.hpp
+│       │   │   └── governor_with_fallback_command.hpp
+│       │   ├── hold_command_mapping.cpp
+│       │   ├── hold_command_mapping.hpp
+│       │   ├── hold_repeat_command_mapping.cpp
+│       │   ├── hold_repeat_command_mapping.hpp
+│       │   ├── press_command_mapping.cpp
+│       │   ├── press_command_mapping.hpp
+│       │   ├── remote_map_state.cpp
+│       │   ├── remote_map_state.hpp
+│       │   ├── scheduler_terminal_handler.cpp
+│       │   ├── scheduler_terminal_handler.hpp
+│       │   ├── setpoint
+│       │   │   ├── algorithms
+│       │   │   │   └── setpoint_continuous_jam_checker.hpp
+│       │   │   ├── commands
+│       │   │   │   ├── calibrate_command.cpp
+│       │   │   │   ├── calibrate_command.hpp
+│       │   │   │   ├── move_absolute_command.cpp
+│       │   │   │   ├── move_absolute_command.hpp
+│       │   │   │   ├── move_command.cpp
+│       │   │   │   ├── move_command.hpp
+│       │   │   │   ├── move_integral_command.cpp
+│       │   │   │   ├── move_integral_command.hpp
+│       │   │   │   ├── move_unjam_comprised_command.cpp
+│       │   │   │   ├── move_unjam_comprised_command.hpp
+│       │   │   │   ├── move_unjam_integral_comprised_command.cpp
+│       │   │   │   ├── move_unjam_integral_comprised_command.hpp
+│       │   │   │   ├── unjam_command.cpp
+│       │   │   │   ├── unjam_command.hpp
+│       │   │   │   ├── unjam_integral_command.cpp
+│       │   │   │   └── unjam_integral_command.hpp
+│       │   │   └── interfaces
+│       │   │       ├── integrable_setpoint_subsystem.hpp
+│       │   │       └── setpoint_subsystem.hpp
+│       │   ├── subsystem.cpp
+│       │   ├── subsystem.hpp
+│       │   ├── toggle_command_mapping.cpp
+│       │   ├── toggle_command_mapping.hpp
+│       │   └── turret_subsystem_interface.hpp
+│       ├── display
+│       │   ├── command_scheduler_menu.cpp
+│       │   ├── command_scheduler_menu.hpp
+│       │   ├── dummy_allocator.hpp
+│       │   ├── hardware_test_menu.cpp
+│       │   ├── hardware_test_menu.hpp
+│       │   ├── module.lb
+│       │   ├── motor_menu.cpp
+│       │   ├── motor_menu.hpp
+│       │   ├── motor_specific_menu.cpp
+│       │   ├── motor_specific_menu.hpp
+│       │   ├── oled_button_handler.cpp
+│       │   ├── oled_button_handler.hpp
+│       │   ├── ref_serial_menu.cpp
+│       │   ├── ref_serial_menu.hpp
+│       │   ├── sh1106_defines.hpp
+│       │   ├── sh1106.hpp
+│       │   ├── sh1106_impl.hpp
+│       │   ├── sh1106_mock_impl.hpp
+│       │   ├── vertical_scroll_logic_handler.cpp
+│       │   └── vertical_scroll_logic_handler.hpp
+│       ├── errors
+│       │   ├── create_errors.hpp
+│       │   ├── error_controller.cpp
+│       │   ├── error_controller.hpp
+│       │   ├── module.lb
+│       │   └── system_error.hpp
+│       ├── motor
+│       │   ├── dji_motor.cpp
+│       │   ├── dji_motor.hpp
+│       │   ├── dji_motor_terminal_serial_handler.cpp
+│       │   ├── dji_motor_terminal_serial_handler.hpp
+│       │   ├── dji_motor_tx_handler.cpp
+│       │   ├── dji_motor_tx_handler.hpp
+│       │   ├── double_dji_motor.cpp
+│       │   ├── double_dji_motor.hpp
+│       │   ├── m3508_constants.hpp
+│       │   ├── motor_constants.hpp
+│       │   ├── motor_interface.hpp
+│       │   ├── motorsim
+│       │   │   ├── can_serializer.cpp
+│       │   │   ├── can_serializer.hpp
+│       │   │   ├── dji_motor_sim_handler.cpp
+│       │   │   ├── dji_motor_sim_handler.hpp
+│       │   │   ├── motor_sim.cpp
+│       │   │   └── motor_sim.hpp
+│       │   ├── servo.cpp
+│       │   └── servo.hpp
+│       ├── storage
+│       │   ├── littlefs-internal
+│       │   │   ├── littlefs_internal.cpp
+│       │   │   ├── littlefs_internal.hpp
+│       │   │   └── module.lb
+│       │   └── module.lb
+│       └── util_macros.hpp
+├── supported-devices
+│   ├── rm-dev-board-a.xml
+│   └── rm-dev-board-c.xml
+├── taproot-scripts
+├── test
+│   ├── module.lb
+│   └── tap
+│       ├── algorithms
+│       │   ├── ballistics_tests.cpp
+│       │   ├── cmsis_mat_tests.cpp
+│       │   ├── contiguous_float_tests.cpp
+│       │   ├── linear_interpolation_predictor_contiguous_tests.cpp
+│       │   ├── linear_interpolation_predictor_tests.cpp
+│       │   └── math_user_utils_tests.cpp
+│       ├── architecture
+│       │   ├── endian_wrappers_test.cpp
+│       │   └── profiler_tests.cpp
+│       ├── communication
+│       │   ├── can
+│       │   │   └── can_rx_handler_tests.cpp
+│       │   ├── sensors
+│       │   │   ├── imu
+│       │   │   │   ├── bmi088
+│       │   │   │   │   └── bmi088_tests.cpp
+│       │   │   │   └── imu_terminal_serial_handler_tests.cpp
+│       │   │   └── imu_heater
+│       │   │       └── imu_heater_tests.cpp
+│       │   ├── serial
+│       │   │   ├── dji_serial_tests.cpp
+│       │   │   ├── ref_serial_tests.cpp
+│       │   │   ├── ref_serial_transmitter_tests.cpp
+│       │   │   ├── remote_tests.cpp
+│       │   │   ├── terminal_device_stub_tests.cpp
+│       │   │   └── terminal_serial_tests.cpp
+│       │   └── tcp-server
+│       │       ├── json_generation_tests.cpp
+│       │       ├── tcp_server_tests.cpp
+│       │       ├── tcp_test_client.cpp
+│       │       └── tcp_test_client.hpp
+│       ├── control
+│       │   ├── command_mapper_format_generator_tests.cpp
+│       │   ├── command_mapper_tests.cpp
+│       │   ├── command_scheduler_tests.cpp
+│       │   ├── governor
+│       │   │   └── command_governor_limited_command_tests.cpp
+│       │   ├── hold_command_mapping_tests.cpp
+│       │   ├── hold_repeat_command_mapping_tests.cpp
+│       │   ├── press_command_mapping_tests.cpp
+│       │   ├── remote_map_state_tests.cpp
+│       │   ├── scheduler_terminal_handler_tests.cpp
+│       │   ├── setpoint
+│       │   │   ├── algorithms
+│       │   │   │   └── setpoint_continuous_jam_checker_tests.cpp
+│       │   │   └── commands
+│       │   │       ├── calibrate_command_tests.cpp
+│       │   │       ├── move_absolute_command_tests.cpp
+│       │   │       ├── move_command_tests.cpp
+│       │   │       ├── move_integral_command_tests.cpp
+│       │   │       ├── move_unjam_comprised_command_tests.cpp
+│       │   │       ├── move_unjam_integral_comprised_command_tests.cpp
+│       │   │       ├── unjam_command_tests.cpp
+│       │   │       └── unjam_integral_command_tests.cpp
+│       │   ├── test_command.hpp
+│       │   ├── test_subsystem.hpp
+│       │   └── toggle_command_mapping_tests.cpp
+│       ├── display
+│       │   └── vertical_scroll_logic_handler_tests.cpp
+│       ├── errors
+│       │   └── error_controller_tests.cpp
+│       ├── mock
+│       │   ├── analog_mock.cpp
+│       │   ├── analog_mock.hpp
+│       │   ├── bmi088_mock.cpp
+│       │   ├── bmi088_mock.hpp
+│       │   ├── can_mock.cpp
+│       │   ├── can_mock.hpp
+│       │   ├── can_rx_handler_mock.cpp
+│       │   ├── can_rx_handler_mock.hpp
+│       │   ├── can_rx_listener_mock.cpp
+│       │   ├── can_rx_listener_mock.hpp
+│       │   ├── command_governor_interface_mock.cpp
+│       │   ├── command_governor_interface_mock.hpp
+│       │   ├── command_mapper_mock.cpp
+│       │   ├── command_mapper_mock.hpp
+│       │   ├── command_mock.cpp
+│       │   ├── command_mock.hpp
+│       │   ├── command_scheduler_mock.cpp
+│       │   ├── command_scheduler_mock.hpp
+│       │   ├── digital_mock.cpp
+│       │   ├── digital_mock.hpp
+│       │   ├── dji_motor_mock.cpp
+│       │   ├── dji_motor_mock.hpp
+│       │   ├── dji_motor_terminal_serial_handler_mock.cpp
+│       │   ├── dji_motor_terminal_serial_handler_mock.hpp
+│       │   ├── dji_motor_tx_handler_mock.cpp
+│       │   ├── dji_motor_tx_handler_mock.hpp
+│       │   ├── error_controller_mock.cpp
+│       │   ├── error_controller_mock.hpp
+│       │   ├── hold_repeat_command_mapping_mock.cpp
+│       │   ├── hold_repeat_command_mapping_mock.hpp
+│       │   ├── imu_interface_mock.cpp
+│       │   ├── imu_interface_mock.hpp
+│       │   ├── imu_terminal_serial_handler_mock.cpp
+│       │   ├── imu_terminal_serial_handler_mock.hpp
+│       │   ├── integrable_setpoint_subsystem_mock.cpp
+│       │   ├── integrable_setpoint_subsystem_mock.hpp
+│       │   ├── leds_mock.cpp
+│       │   ├── leds_mock.hpp
+│       │   ├── motor_interface_mock.cpp
+│       │   ├── motor_interface_mock.hpp
+│       │   ├── move_integral_command_mock.cpp
+│       │   ├── move_integral_command_mock.hpp
+│       │   ├── mpu6500_mock.cpp
+│       │   ├── mpu6500_mock.hpp
+│       │   ├── odometry_2d_interface_mock.hpp
+│       │   ├── pwm_mock.cpp
+│       │   ├── pwm_mock.hpp
+│       │   ├── ref_serial_mock.cpp
+│       │   ├── ref_serial_mock.hpp
+│       │   ├── ref_serial_transmitter_mock.cpp
+│       │   ├── ref_serial_transmitter_mock.hpp
+│       │   ├── remote_mock.cpp
+│       │   ├── remote_mock.hpp
+│       │   ├── robot_to_robot_message_handler_mock.cpp
+│       │   ├── robot_to_robot_message_handler_mock.hpp
+│       │   ├── scheduler_terminal_handler_mock.cpp
+│       │   ├── scheduler_terminal_handler_mock.hpp
+│       │   ├── setpoint_subsystem_mock.cpp
+│       │   ├── setpoint_subsystem_mock.hpp
+│       │   ├── subsystem_mock.cpp
+│       │   ├── subsystem_mock.hpp
+│       │   ├── terminal_serial_callback_interface_mock.cpp
+│       │   ├── terminal_serial_callback_interface_mock.hpp
+│       │   ├── terminal_serial_mock.cpp
+│       │   ├── terminal_serial_mock.hpp
+│       │   ├── uart_mock.cpp
+│       │   ├── uart_mock.hpp
+│       │   ├── unjam_integral_command_mock.cpp
+│       │   └── unjam_integral_command_mock.hpp
+│       ├── motor
+│       │   ├── dji_motor_terminal_serial_handler_tests.cpp
+│       │   ├── dji_motor_tests.cpp
+│       │   ├── dji_motor_tx_handler_tests.cpp
+│       │   ├── double_dji_motor_tests.cpp
+│       │   └── motorsim
+│       │       ├── dji_motor_sim_handler_tests.cpp
+│       │       └── motor_sim_tests.cpp
+│       └── stub
+│           ├── terminal_device_stub.cpp
+│           └── terminal_device_stub.hpp
+└── test-project
+    ├── build_tools
+    │   ├── __init__.py
+    │   └── parse_args.py
+    ├── clean_test_project.sh
+    ├── Pipfile
+    ├── project.xml
+    ├── SConstruct
+    └── src
+        └── main.cpp
+
+73 directories, 393 files
