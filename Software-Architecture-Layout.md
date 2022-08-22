@@ -1,20 +1,24 @@
-Below is a block diagram of the current software architecture layout. This diagram **only** includes
-the software to be run on the MCB. This diagram highlights the distinction between the static
-library, aruwlib, and the robot-specific subsystems and commands in aruwsrc. If you are unfamiliar
-with the command/subsystem framework developed for this software, refer to [subsystem/command
-framework](Command-Subsystem-Framework). Note that an arrow from block foo to block bar means that
-foo depends on bar and that not all commands/subsystems are shown for brevity.
+Below is a block diagram of the current software architecture layout for
+taproot. This diagram **only** includes the software to be run on the MCB (no
+testing or simulation software). This diagram highlights the distinction between
+the static library and the various levels HALs and drivers in taproot. When
+using taproot, taproot encapsulates all the software shown in the diagram. Users
+interact with taproot through a singleton drivers object (see [[Drivers
+Architecture]]). The user then defines all subsystems and commands required to
+control their robot (see [[Command Subsystem Framework]]) and a robot
+configuration file (for an example see aruw-mcb's
+[`soldier_control.cpp`](https://github.com/uw-advanced-robotics/aruw-mcb/blob/develop/aruw-mcb-project/src/aruwsrc/control/soldier_control.cpp)).
+Note that an arrow from block foo to block bar means that foo depends on bar.
 
 <img src="./uploads/software_block_diagram.png" width=700px>
 
 Note the following distinctions in architecture made in the diagram above:
-- Drivers: These interact with hardware and device objects. There is only one instance created while
-  running on hardware, which is initialized once on startup.
-    - The CommandScheduler and CommandMapper are two special drivers. They do not interact with
-      hardware, but instead interact with Subsystems and Commands.
-- Device Objects: These are owned by a particular subsystem and are a way for the Subsystem or
-  Command to interact with a Driver. An example would be a motor, which is owned by a Subsystem and
-  interacts with a motor manager.
-- Subsystems: These are user defined and particular to a robot. They interact with device objects or
-  directly with drivers.
-- Commands: These know about all of the above states and can interact with all of them freely.
+- HALs: These are objects that abstract away hardware. Modm provides many HALs
+  that allow taproot to not have to worry about interacting with hardware
+  directly. taproot HALs provide an abstraction layer between modm HALs and
+  taproot drivers and utilities. This is useful for simulation and testing 
+- Drivers: These interact with HALs and third party libraries. They expose
+  public APIs that taproot consumers may use to to interact with various
+  hardware components.
+- High level control utilities and algorithms: These provide higher level
+  functionality than HALs or Drivers. All these objects are hardware agnostic.

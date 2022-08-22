@@ -170,6 +170,7 @@ linear distance sensors and IMUs.
     - 820R motor controllers
     - Referee system hardware, server, and client
 - Raspberry Pi for remote debugging and deployment to an MCB.
+- Vision coprocessor for plate detection and tracking (ARUW uses a Jetson Xavier).
 
 ### Software
 
@@ -212,8 +213,6 @@ directory structure.
 
 ## Software and Hardware System Block Diagrams, Data Flow Diagrams
 
-TODO
-
 Refer to the following pages that include hardware and software system block
 diagrams and control flow diagrams.
 
@@ -227,8 +226,6 @@ Flow Diagram Reference]]._
 
 ## Principle Introduction and Theoretical Support Analysis
 
-TODO
-
 The main concepts on display in the following sections are the power and
 configurability of the developed framework. taproot provides generic and
 easy-to-use HALs whereby developers writing code for robots can quicly develop
@@ -238,12 +235,10 @@ See the following pages:
 
 - [[Drivers Architecture]]
 - [[Command Subsystem Framework]]
-- [[Chassis Drive Controller]]
-- [[Agitator Controller]]
+- [[Chassis Drive Controller]] TODO
+- [[Agitator Controller]] TODO
 
 ## Software Architecture or Hierarchy Diagram
-
-TODO
 
 Refer to the following pages:
 
