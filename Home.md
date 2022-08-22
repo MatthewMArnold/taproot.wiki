@@ -169,7 +169,7 @@ linear distance sensors and IMUs.
     - C610 motor controllers
     - 820R motor controllers
     - Referee system hardware, server, and client
-- Jetson Xavier and periphery vision tools
+- Raspberry Pi for remote debugging and deployment to an MCB.
 
 ### Software
 
@@ -200,6 +200,11 @@ Type A board. The team may modify the project for the type C board by
 [re-generating
 taproot](https://github.com/uw-advanced-robotics/taproot-template-project#optional-using-the-robomaster-development-board-type-c).
 
+Furthermore, ARUW has a remote debugging setup that we share with others to
+facilitate more efficient and effective testing of control systems on robots
+that are moving around. This guide can be found in [[Remote Debugging using the
+JLink]].
+
 ## File Directory Structure and Usage
 
 Refer to the page named [[File Directory Structure]] for information on the
@@ -225,7 +230,9 @@ Flow Diagram Reference]]._
 TODO
 
 The main concepts on display in the following sections are the power and
-configurability of the developed framework.
+configurability of the developed framework. taproot provides generic and
+easy-to-use HALs whereby developers writing code for robots can quicly develop
+high-level software.
 
 See the following pages:
 

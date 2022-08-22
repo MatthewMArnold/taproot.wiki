@@ -1,10 +1,7 @@
 **[[Home]]**
 
-**Compilation and Installation**
-
-- [[Debian Linux Setup]]
-- [[Windows Setup]]
-- [[Windows WSL Setup]]
+**Installation**
+- [[Remote Debugging using the JLink]]
 
 **Block Diagrams**
 
