@@ -24,6 +24,8 @@ the wiki and software).
 Taproot is a friendly control library and framework for
 [RoboMaster](https://www.robomaster.com/en-US) robots.
 
+![Winter 2022 fast beyblading 3 MOV](https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif)
+
 Taproot provides a comprehensive, convenient and well-tested set of APIs
 designed specifically for the RoboMaster robotics competition. Key functionality
 and features include:
@@ -39,7 +41,7 @@ and features include:
    - Closed-loop power limiting
    - Filtering, smoothing and ramping primitives
    - Computational helpers for wrapping measurements such as angles
-   - Primitives for odometry computations, including multi-dimensional kalman
+   - Primitives for odometry computations, including multi-dimensional Kalman
      filters and odometry interfaces.
    - Primitives for ballistics computations that can be used for computer vision
      auto-aiming
@@ -62,7 +64,7 @@ We use:
 - openocd to deploy and debug
 - VSCode, an editor
 
-Using taproot as thier fundamental building block, the University of Washington
+Using taproot as their fundamental building block, the University of Washington
 has created a complex and high level robot development environment.
 Robot-specific control software is stored in
 [aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb). With this
@@ -77,11 +79,11 @@ the vision coprocessor.
 
 Furthermore, the following North American teams are utilizing taproot:
 - [Texas A&M University](https://github.com/TAMU-Robomasters/aimbots-dev)
-- [Rose Hulman Institute of
+- [Rose-Hulman Institute of
   Technology](https://github.com/rhit-bensonjr/RHIT-RoboMaters)
 - [New York
   University](https://github.com/NYU-Robomaster-Ultraviolet/robomasters_2022)
-- [University of Texas](https://github.com/ut-ras/robomaster)
+- [University of Texas at Austin](https://github.com/ut-ras/robomaster)
 - [POLYSTAR](https://github.com/PolySTAR-mtl/PolySTAR-Taproot)
 
 In addition to taproot, a variety of ancillary tools exist to support the
@@ -122,15 +124,15 @@ expected auto-formatting rules (enforced by clang-format).
 
 <img src="uploads/ci_check.png" width=500px>
 
-Furthermore, we proide CI checks in the [taproot template
+Furthermore, we provide CI checks in the [taproot template
 project](https://github.com/uw-advanced-robotics/taproot-template-project) for
-new users so they can also maintain a high code quailty.
+new users so they can also maintain a high code quality.
 
 <img src="uploads/ci_checks_template_project.png" width=500px>
 
 Additionally, the architecture has been designed with unit tests in mind. A key
 feature that makes this possible is the same code that is run on the embedded
-system can run in a Windows, Linux, or MacOS environment. This is espically
+system can run in a Windows, Linux, or MacOS environment. This is especially
 important when much of the work we do now is done remotely. Now that this
 framework is in place, we can easily unit test a piece of software off-robot.
 This will lead to more robust robot code and will allow us to be more efficient
@@ -233,7 +235,7 @@ Flow Diagram Reference]]._
 
 The main concepts on display in the following sections are the power and
 configurability of the developed framework. taproot provides generic and
-easy-to-use HALs whereby developers writing code for robots can quicly develop
+easy-to-use HALs whereby developers writing code for robots can quickly develop
 high-level software.
 
 See the following pages:
@@ -264,7 +266,7 @@ and robot-specific goals that our team has.
 Our general goals are as follows:
 
 - Reference frame library to make performing transformations easier. This is
-  espically important for teams trying to implement CV and for any complex
+  especially important for teams trying to implement CV and for any complex
   robotic arm engineer solutions.
 - Explicit support for snail ESCs. Our team does not use these; however, many
   new teams use these for their flywheels and it would be good to support them.
