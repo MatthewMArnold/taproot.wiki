@@ -1,10 +1,14 @@
 **[[Home]]**
 
 **Installation**
+
 - [[Remote Debugging using the JLink]]
+- [[Upgrading a taproot Project]]
 
-**Block Diagrams**
+**Software and Hardware System Block Diagrams, Data Flow Diagram**
 
+- [[Software Architecture Layout]]
+- [[Code Generation in User Projects]]
 - [[Soldier Hardware Block Diagram]]
 - [[Main Control Loop]]
 - [[Vision System Serial Protocol]]
@@ -20,6 +24,9 @@
 
 - [[Software Architecture Layout]]
 - [[File Directory Structure]]
+- [[Code Generation in User Projects]]
+- [[Vision System Serial Protocol]]
+- [[Build Targets Overview]]
 
 **Embedded Debugging Tools**
 
@@ -32,4 +39,5 @@
 - [[C++ ARUW Style Guide]]
 - [[Git Tutorial]]
 - [[Control Flow Diagram Reference]]
+- [[How to Chip Erase the MCB]]
 - [API Documentation](https://aruw.gitlab.io/controls/aruw-mcb/)
