@@ -104,6 +104,8 @@ code has been designed from the ground up in C++ since the end of last season.
 
 ## Capabilities and Results (Software Effects Display)
 
+![image](https://user-images.githubusercontent.com/25092054/185945527-102bf656-b729-4e34-b96c-cbb8df4f951c.png)
+
 Our embedded framework is set up with the following core design principles in
 mind:
 
