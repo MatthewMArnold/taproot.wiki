@@ -23,8 +23,8 @@ the wiki and software).
 
 Taproot is a friendly control library and framework for
 [RoboMaster](https://www.robomaster.com/en-US) robots.
-
-![Winter 2022 fast beyblading 3 MOV](https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif)
+ 
+![Winter 2022 fast beyblading 3 MOV](https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif) ![rmna_2022_finals_hud_show-off](https://user-images.githubusercontent.com/25092054/185965027-df5366f1-8c02-447b-b2c5-91f588527127.gif)
 
 Taproot provides a comprehensive, convenient and well-tested set of APIs
 designed specifically for the RoboMaster robotics competition. Key functionality
@@ -106,8 +106,6 @@ code has been designed from the ground up in C++ since the end of last season.
 
 ## Capabilities and Results (Software Effects Display)
 
-![image](https://user-images.githubusercontent.com/25092054/185945527-102bf656-b729-4e34-b96c-cbb8df4f951c.png)
-
 Our embedded framework is set up with the following core design principles in
 mind:
 
@@ -145,6 +143,9 @@ improving control system code as opposed to working with low level HALs. Below
 you can see some of the various high level systems that may be efficiently
 designed at a high level thanks to taproot. These systems are all open source
 and available in [aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb).
+
+![unnamed](https://user-images.githubusercontent.com/25092054/185966857-ef829126-26d2-4f59-bc2e-129cee1f5cad.gif)
+ ![missiles_hitting_outpost](https://user-images.githubusercontent.com/25092054/185965375-bd33c30a-2c2f-417b-9282-6cd28339f4ae.gif)
 
 TODO
 
