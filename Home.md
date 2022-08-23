@@ -23,8 +23,6 @@ the wiki and software).
 
 Taproot is a friendly control library and framework for
 [RoboMaster](https://www.robomaster.com/en-US) robots.
- 
-![Winter 2022 fast beyblading 3 MOV](https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif) ![rmna_2022_finals_hud_show-off](https://user-images.githubusercontent.com/25092054/185965027-df5366f1-8c02-447b-b2c5-91f588527127.gif)
 
 Taproot provides a comprehensive, convenient and well-tested set of APIs
 designed specifically for the RoboMaster robotics competition. Key functionality
@@ -144,10 +142,31 @@ you can see some of the various high level systems that may be efficiently
 designed at a high level thanks to taproot. These systems are all open source
 and available in [aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb).
 
-![unnamed](https://user-images.githubusercontent.com/25092054/185966857-ef829126-26d2-4f59-bc2e-129cee1f5cad.gif)
- ![missiles_hitting_outpost](https://user-images.githubusercontent.com/25092054/185965375-bd33c30a-2c2f-417b-9282-6cd28339f4ae.gif)
+### Control system software in action
 
-TODO
+<img
+src="https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif"
+width=500px>
+
+**Hero beyblading:** This clip shows our hero robot running aruw-mcb software.
+The chassis power limiting, beyblading logic, and turet gimbal stability are on
+display in this video.
+
+<img
+src="https://user-images.githubusercontent.com/25092054/185965027-df5366f1-8c02-447b-b2c5-91f588527127.gif"
+width=500px>
+
+**Hero launching projectiles at base:** This clip is from RMUL 2022. This clip
+highlights the custom HUD built in aruw-mcb on to of taproot HUD primitives. We
+send HUD messages to the server as well as custom sentry commands, which allows
+pilots to command the sentry to move, stop firing, or scan a new quadrant.
+
+<img
+src="https://user-images.githubusercontent.com/25092054/185966857-ef829126-26d2-4f59-bc2e-129cee1f5cad.gif"
+width=500px>
+
+**Standard CV'ing and Belbyadling:** This clip demonstrates our ability to
+detect and track a robot using CV while moving.
 
 ## Dependencies and Hardware/Software Environment
 
@@ -175,7 +194,8 @@ linear distance sensors and IMUs.
     - 820R motor controllers
     - Referee system hardware, server, and client
 - Raspberry Pi for remote debugging and deployment to an MCB.
-- Vision coprocessor for plate detection and tracking (ARUW uses a Jetson Xavier).
+- Vision coprocessor for plate detection and tracking (ARUW uses a Jetson
+  Xavier).
 
 ### Software
 
@@ -206,7 +226,9 @@ Type A board. The team may modify the project for the type C board by
 [re-generating
 taproot](https://github.com/uw-advanced-robotics/taproot-template-project#optional-using-the-robomaster-development-board-type-c).
 
-To upgrade a project that utilizes taproot, you must update the taproot submodule and regenerate taproot. For detailed instructions refer to [[Upgrading a taproot Project]].
+To upgrade a project that utilizes taproot, you must update the taproot
+submodule and regenerate taproot. For detailed instructions refer to [[Upgrading
+a taproot Project]].
 
 Furthermore, ARUW has a remote debugging setup that we share with others to
 facilitate more efficient and effective testing of control systems on robots
@@ -243,8 +265,9 @@ See the following pages:
 
 - [[Drivers Architecture]]
 - [[Command Subsystem Framework]]
-- [[Chassis Drive Controller]] TODO
-- [[Agitator Controller]] TODO
+- [[Agitator Controller]]
+- [[Turret Controller]]
+- [[Chassis Drive Controller]]
 
 ## Software Architecture or Hierarchy Diagram
 

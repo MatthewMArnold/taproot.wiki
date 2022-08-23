@@ -1,100 +1,62 @@
-This page is dedicated to a description of the agitator controller and how it has been integrated into
-the command/subsystem framework. The agitator subsystem subsystem and its associated commands
-are designed to be highly configurable and are used for soldier robot agitator control. The
-configurability of the agitator subsystem allowed its commands to be also used for engineer
-mechanism control as well as feeder control on both the hero and the sentinel. See the source code
-[here](https://github.com/uw-advanced-robotics/aruw-mcb/tree/develop/aruw-mcb-project/src/aruwsrc/control/agitator).
-This page assumes you have read the page on the [[Command Subsystem Framework]] before looking at
-this page.
+This page is dedicated to a description of the agitator controller and how it
+has been integrated into the command/subsystem framework. taproot provides a
+significant portion of the framework for designing an agitator in the form of
+the setpoint subsystem and associated commands. These allow developers to
+quickly design setpoint-based systems including agitators.
 
-## Agitator Subsystem
+The setpoint subsystem is highly configurable and can also be used as primitives
+for engineer mechanisms. See the source code
+[here](https://github.com/MatthewMArnold/taproot/tree/develop/src/tap/control/setpoint).
+This page assumes you have read the page on the [[Command Subsystem Framework]]
+before looking at this page.
 
-The agitator subsystem defines a highly configurable position motor controller and its associated
-hardware whose position is unwrapped. The agitator subsystem is solely responsible for the control
-of a `DjiMotor` with a specified CAN ID and CAN bus. The agitator subsystem defines the following
-API to be used by agitator commands:
+## Setpoint Subsystem
 
-- `setAgitatorDesiredAngle`, `getAgitatorAngle`, `getAgitatorDesiredAngle`: These functions are used
-  for interacting with the position PID controller that regulates the position of the agitator
-  motor. The function `getAgitatorAngle` returns an unwrapped angle. This is the same angle used in
-  the position PID controller, where it is compared to the desired angle to calculate PID error.
-- `agitatorCalibrateHere`, `isAgitatorCalibrated`: These functions are used for calibrating the
-  position of the agitator motor. When `agitatorCalibrateHere` is called, if the agitator motor is
-  online, the position of the motor will be reset such that zero radians is the current position of
-  the motor.
-- `armAgitatorUnjamTimer`, `disarmAgitatorUnjamTimer` `isAgitatorJammed`: We use a timer to
-  determine if an agitator rotation has failed (presumably due to a mechanical jam). The subsystem is responsible for storing this timer
-  and providing an API for commands to interact with it. This allows other subsystems and commands
-  to see whether or not the agitator has been jammed.
+The setpoint framework provides two subsystem interfaces and a variety of
+commands that may control these interfaces. These interfaces are the
+`SetpointSubsystem` and `IntegrableSetpointSubsystem`. The
+`IntegrableSetpointSubsystem` is identical to the SetpointSubsystem except that
+the setpoint is assumed to be integrable. As such, an additional
+`getCurrentValueIntegral` abstract function must be implemented by those who
+choose to extend this class. The benefit of defining an
+`IntegrableSetpointSubsystem` is that you can command the setpoint and measure
+the integral of the setpoint to see when you should 0 the setpoint.
 
-In addition to the above, the agitator subsystem's `refresh` function either acts to initialize the
-motor if it is uninitialized or otherwise runs the agitator position PID controller.
+As an example, consider an agitator. The agitator should move smoothly between
+two positions using a velocity PID controller. Thus you define a
+`VelocityAgitator` whose setpoint is velocity and whose integral is position,
+and the provided integrable setpoint commands will command the setpoint until
+the integral has changed by some amount of reached some position.
 
-The above description only touches on some of the agitator subsystem's features. For full API docs,
-refer
-[here](https://aruw.gitlab.io/controls/aruw-mcb/api/classaruwsrc_1_1agitator_1_1AgitatorSubsystem.html).
+The setpoint framework also provides proven, tested, and highly configurable
+unjam detector and unjam command. This unjam logic has been rigerously tested on
+many different robots and has been proven to successfully unjam. Unjamming is a
+major struggle for many new teams, so it is important that taproot provides an
+unjamming solution for teams that have less development and testing time to use.
 
-<img src="uploads/agitator_subsystem_refresh.png" width=1000px>
+This documentation will highlight the integrable setpoint subsystem and its associated move unjam, and move unjam comprised command.
 
-## Agitator Rotate Command
+## `IntegrableSetpointSubsystem`
 
-The rotate command provides a convenient way to rotate the agitator subsystem some desired angle at
-some desired speed and with some desired minimum rotation time. This command also arms and disarms
-the agitator jam timer. Thanks to the high level API provided by the agitator subsystem, the rotate
-command becomes very simple.
+This is an interface that enforces a variety of getters and setters required to fully control an integrable setpoint subsystem such as an agitator motor. This includes functions such as `getCurrentValue`, `getSetpoint`, `setSetpoint`, `isJammed`, and `isOnline`.
 
-Similar to the agitator subsystem, see
-[here](https://aruw.gitlab.io/controls/aruw-mcb/api/classaruwsrc_1_1agitator_1_1AgitatorRotateCommand.html)
-for complete documentation.
+## `MoveIntegralCommand`
 
-Below is a block diagram of the agitator rotate command's `initialize`, `execute`, and `end`
-functions.
+This class is a command that aims to keep the an `IntegrableSetpointSubsystem`'s setpoint at some target value until the integral of the setpoint over time equals a specified value.
+* Upon initialization, the subsystem's setpoint is set and the target integral computed.
+* The command is finished when the subsystem is jammed, the setpoint is offline, or the target integral has been reached.
+* Upon ending, the subsystem's setpoint is set to 0.
 
-<img src="uploads/agitator_rotate_command.png" width=1000px>
+## `UnjamIntegralCommand`
 
-## Agitator Unjam Command
+This class is responsible for unjamming an integrable command. The command keeps track of whether or not the jam has been cleared in a forward and backwards direction (that the agitator can move freely forwards and backwards, respectively). Once the command has successfully cleared the jam in both directions, the jam is considered to have been cleared and the command ends.
 
-As part of the mechanical team's development of the feeder system, prototype agitators were tested
-for jams both with and without the unjam command. These tests proved that the unjam command is very
-effective at resolving most jam conditions.
+Below is a flowchart of the `UnjamIntegralCommand`'s execution path.
 
-The general formula for unjamming is as follows:
-1. Choose a random angle to rotate backwards.
-2. Rotate back until either the agitator has reached the desired angle or a rotate timeout has
-   expired.
-3. Attempt to rotate forward.
-4. If a rotate timeout has expired and the agitator has not reached the original position, repeat
-   steps 1-3.
-5. If in states 1-4 for some extended period of time, rotate the agitator backwards a large amount,
-   then end the command.
+<img src="uploads/integral_unjam_command.png" width=700px>
 
-The agitator command houses a simple state machine with the following states to operate the formula
-described above:
+## `SetpointContinuousJamChecker`
 
-- `AGITATOR_SALVATION_UNJAM_BACK`: In this state, the connected agitator is rotated back a single
-  revolution. This state is only entered if the agitator has been unjamming for some time
-  unsuccessfully.
-- `AGITATOR_UNJAM_BACK`: In this state the agitator is rotated back some random angle.
-- `AGITATOR_UNJAM_RESET`: This state is responsible for rotating the agitator back to the position
-  that the agitator started at when the unjam command was started.
-- `FINISHED`: A no-op state. When in this state, the command is considered to be finished.
+This is a generic jam checker that is designed to be continuously called in a subsystem's `refresh()` function. A jam is detected by repeatedly calling `check()`, which returns true if the subsystem is jammed. To clear the jam, the user calls `restart()`. The jam checker continuously checks if the actual setpoint is within some threshold from the target setpoint. If the actual setpoint is not within the threshold of the target setpoint for some period, the subsystem will be considered jammed.
 
-Below is a block diagram of the agitator unjam command's `initialize`, `execute`, and `end`
-functions. 
-
-<img src="uploads/agitator_unjam_command.png" width=1000px>
-
-## Agitator Shoot Comprised Command
-
-The agitator shoot comprised command houses a rotate and unjam command. Here is where a comprised
-command is very useful. One can easily run tests and optimize the rotate and unjam commands
-individually and then combine them inside the comprised command. The shoot comprised command
-initially schedules the rotate command. Then in its `execute` function, it checks to see if the
-agitator is jammed and if so, an unjam command is scheduled to replace the rotate command.
-
-Below is a block diagram of the shoot comprised command. Note here that
-`AgitatorShootComprisedCommand`'s `comprisedCommandScheduler::run` refers to the `run` function of
-the command scheduler instance in that the comprised command owns. See [[Command Subsystem
-Framework]] if you have not already and are confused about how a comprised command operates.
-
-<img src="uploads/agitator_shoot_comprised_command_execute.png" width=1000px>
+As an example, consider a velocity based integral setpoint subsystem. If the velocity target is 10 rad/second and the actual velocity is 0 rad/second for an extended period of time, the subsystem is clearly jammed.
