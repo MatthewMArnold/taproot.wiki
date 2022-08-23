@@ -145,25 +145,20 @@ and available in [aruw-mcb](https://github.com/uw-advanced-robotics/aruw-mcb).
 ### Control system software in action
 
 <img
-src="https://user-images.githubusercontent.com/25092054/185961963-d2ef7a63-93a9-48b6-9a67-8659bf099dc4.gif"
-width=500px>
+src="uploads/hero_beyblading.gif" width=500px>
 
 **Hero beyblading:** This clip shows our hero robot running aruw-mcb software.
 The chassis power limiting, beyblading logic, and turet gimbal stability are on
 display in this video.
 
-<img
-src="https://user-images.githubusercontent.com/25092054/185965027-df5366f1-8c02-447b-b2c5-91f588527127.gif"
-width=500px>
+<img src="uploads/hero_hud.gif" width=500px>
 
 **Hero launching projectiles at base:** This clip is from RMUL 2022. This clip
 highlights the custom HUD built in aruw-mcb on to of taproot HUD primitives. We
 send HUD messages to the server as well as custom sentry commands, which allows
 pilots to command the sentry to move, stop firing, or scan a new quadrant.
 
-<img
-src="https://user-images.githubusercontent.com/25092054/185966857-ef829126-26d2-4f59-bc2e-129cee1f5cad.gif"
-width=500px>
+<img src="uploads/soldier_cv.gif" width=500px>
 
 **Standard CV'ing and Belbyadling:** This clip demonstrates our ability to
 detect and track a robot using CV while moving.
