@@ -168,6 +168,16 @@ width=500px>
 **Standard CV'ing and Belbyadling:** This clip demonstrates our ability to
 detect and track a robot using CV while moving.
 
+<img src="uploads/shot_timing.gif" width=700px>
+
+**Shot Timing:** This clip shows our automated shot timing algorithm used to oppose spinning robots.
+
+<img src="uploads/1v1.gif" width=500px>
+
+**RMUL 1v1 Finals:** This clip shows many of the control systems functioning in
+the RMUL 2022 1v1 championship match. Here you can see auto aiming, chassis
+control with beyblade enabled, and agitator control all on display.
+
 ## Dependencies and Hardware/Software Environment
 
 The following is a list of the hardware and software we use on our production
@@ -265,8 +275,8 @@ See the following pages:
 
 - [[Drivers Architecture]]
 - [[Command Subsystem Framework]]
+- [[Turret Controller and CV Computations]]
 - [[Agitator Controller]]
-- [[Turret Controller]]
 - [[Chassis Drive Controller]]
 
 ## Software Architecture or Hierarchy Diagram

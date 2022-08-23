@@ -17,9 +17,9 @@
 
 - [[Drivers Architecture]]
 - [[Command Subsystem Framework]]
-- [[Chassis Drive Controller]]
+- [[Turret Controller and CV Computations]]
 - [[Agitator Controller]]
-- [[Turret Controller]]
+- [[Chassis Drive Controller]]
 
 **Software Architecture or Hierarchy Diagram**
 
