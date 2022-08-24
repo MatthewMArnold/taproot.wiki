@@ -232,13 +232,13 @@ Type A board. The team may modify the project for the type C board by
 taproot](https://github.com/uw-advanced-robotics/taproot-template-project#optional-using-the-robomaster-development-board-type-c).
 
 To upgrade a project that utilizes taproot, you must update the taproot
-submodule and regenerate taproot. For detailed instructions refer to [[Upgrading
-a taproot Project]].
+submodule and regenerate taproot. For detailed instructions refer to
+[[Upgrading a taproot Project]].
 
 Furthermore, ARUW has a remote debugging setup that we share with others to
 facilitate more efficient and effective testing of control systems on robots
-that are moving around. This guide can be found in [[Remote Debugging using the
-JLink]].
+that are moving around. This guide can be found in
+[[Remote Debugging using the JLink]].
 
 ## File Directory Structure and Usage
 
@@ -250,8 +250,8 @@ directory structure.
 Refer to the following pages that include hardware and software system block
 diagrams, code generation flowcharts, and control flow diagrams.
 
-_**Note:** If the control flow diagrams are not clear, refer to the [[Control
-Flow Diagram Reference]]._
+_**Note:** If the control flow diagrams are not clear, refer to the
+[[Control Flow Diagram Reference]]._
 
 - [[Software Architecture Layout]]
 - [[Code Generation in User Projects]]
